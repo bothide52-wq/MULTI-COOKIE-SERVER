@@ -39,6 +39,12 @@ def send_post_request(url: str, payload: dict, cookie_value: str = "") -> None:
 
 
 class SimplePostHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers()
+        self.wfile.write(b'{"status": "ok", "service": "running"}')
+
     def do_POST(self):
         content_length = int(self.headers.get("Content-Length", 0))
         body = self.rfile.read(content_length).decode("utf-8", errors="replace")
