@@ -1,5 +1,6 @@
 import os
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import requests
 
@@ -62,7 +63,7 @@ def run_server(port: int = 8000) -> None:
 
 
 if __name__ == "__main__":
-    # 1. ज़रूरत हो तो सर्वर शुरू करें (जैसे Render पर port env variable से)
+    # 1. Render के PORT env variable (या डिफ़ॉल्ट 8000) पर सर्वर शुरू करें
     port = int(os.environ.get("PORT", "8000"))
     run_server(port=port)
 
@@ -75,4 +76,7 @@ if __name__ == "__main__":
 
     if target_url:
         send_post_request(target_url, sample_payload, cookie_data)
-      
+
+    # 4. Process को चालू रखें ताकि Render Web Service exit न करे
+    while True:
+        time.sleep(60)
