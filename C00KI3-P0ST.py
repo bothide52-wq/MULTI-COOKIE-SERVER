@@ -3,6 +3,27 @@
 #GITHUB : https://github.com/MafiyaHunter
 #----------------------------------------------
 import os
+from http.server import HTTPServer, BaseHTTPRequestHandler
+import threading
+
+# Render port detect करने के लिए simple server
+class SimpleHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Bot is Running Alive!")
+
+def run_http_server():
+    port = int(os.environ.get("PORT", 8080))
+    server = HTTPServer(('0.0.0.0', port), SimpleHandler)
+    server.serve_forever()
+
+# Background Thread में Web Server स्टार्ट करें
+threading.Thread(target=run_http_server, daemon=True).start()
+
+# ---- यहाँ से आपका पुराना Cookies / Bot Code रहेगा ----
+
+import os
 
 if not os.path.exists('cookies.txt') or os.path.getsize('cookies.txt') == 0:
     print("Error: cookies.txt file missing or empty!")
