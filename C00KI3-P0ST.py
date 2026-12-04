@@ -21,12 +21,12 @@ def run_http_server():
 # Background Thread में Web Server स्टार्ट करें
 threading.Thread(target=run_http_server, daemon=True).start()
 
-# ---- यहाँ से आपका पुराना Cookies / Bot Code रहेगा ----
+# ---- यहाँ से आपका पुराना Cookie / Bot Code रहेगा ----
 
 import os
 
-if not os.path.exists('cookies.txt') or os.path.getsize('cookies.txt') == 0:
-    print("Error: cookies.txt file missing or empty!")
+if not os.path.exists('cookie.txt') or os.path.getsize('cookie.txt') == 0:
+    print("Error: cookie.txt file missing or empty!")
     exit(1)
 
 import marshal, base64, zlib
