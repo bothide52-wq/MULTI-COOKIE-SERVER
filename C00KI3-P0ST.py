@@ -3,12 +3,6 @@
 #GITHUB : https://github.com/MafiyaHunter
 #----------------------------------------------
 import os
-
-if not os.path.exists('cookie.txt') or os.path.getsize('cookie.txt') == 0:
-    print("Error: cookie.txt file missing or empty!")
-    exit(1)
-
-import os
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import threading
 
